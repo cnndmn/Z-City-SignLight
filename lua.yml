@@ -1,0 +1,27 @@
+name: Lua syntax
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  luac:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Lua 5.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+
+      - name: Syntax check
+        run: |
+          set -e
+          LUAC="$(command -v luac5.1 || command -v luac)"
+          echo "Using $LUAC"
+          find addon -name '*.lua' -print0 | while IFS= read -r -d '' file; do
+            "$LUAC" -p "$file"
+            echo "OK $file"
+          done

@@ -1,0 +1,26 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs and archives
+*.log
+*.zip
+*.7z
+*.rar
+
+# Local tooling / agent scratch files
+.dsh-*
+.gmpcheck/
+.mdlcheck*/
+_tools/
+gmpublisher/
+
+# Build output
+*.gma
+build/
+dist/
