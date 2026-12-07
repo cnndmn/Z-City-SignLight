@@ -1,0 +1,7 @@
+echo "# Z-City-SignLight" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/cnndmn/Z-City-SignLight.git
+git push -u origin main
